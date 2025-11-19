@@ -683,4 +683,9 @@ jobs:
           tag: ${{ steps.version2.outputs.new_version }}
           prerelease: ${{ contains(github.ref, 'preview') }}
           makeLatest: ${{ contains(github.ref, 'stable') }}
-          
+      - name: Check out base branch
+        uses: actions/checkout@v4
+        with:
+            ref: ${{github.ref}}
+            persist-credentials: false
+            fetch-depth: 0  # 获取完整历史记录，包括所有标签
